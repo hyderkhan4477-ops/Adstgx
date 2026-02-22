@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Video Tap Show Below</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  background:#000;
+  font-family:sans-serif;
+}
+
+/* VIDEO TOP */
+#videoBox{
+  position:fixed;
+  top:0;
+  width:100%;
+  max-width:420px;
+  height:220px;
+  background:#000;
+  z-index:100;
+}
+
+#videoBox video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+#clickLayer{
+  position:absolute;
+  inset:0;
+  z-index:5;
+}
+
+/* BELOW SECTION */
+#below{
+  margin-top:220px;
+  padding:10px;
+}
+
+.ad{
+  height:250px;
+  margin-bottom:15px;
+}
+
+iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="videoBox">
+  <video id="vid" muted playsinline preload="auto">
+    <source src="https://files.catbox.moe/tpbwmo.mp4" type="video/mp4">
+  </video>
+  <div id="clickLayer"></div>
+</div>
+
+<div id="below"></div>
+
+<script>
+const video = document.getElementById("vid");
+const clickLayer = document.getElementById("clickLayer");
+const below = document.getElementById("below");
+
+/* 10 Links */
+const links = [
+  "https://coralcanarydepend.com/n11gxc9c?key=052b68533c032374745b3a6ab71392c0",
+  "https://coralcanarydepend.com/n11gxc9c?key=052b68533c032374745b3a6ab71392c0",
+  "https://coralcanarydepend.com/n11gxc9c?key=052b68533c032374745b3a6ab71392c0",
+  "https://coralcanarydepend.com/n11gxc9c?key=052b68533c032374745b3a6ab71392c0",
+  "https://coralcanarydepend.com/n11gxc9c?key=052b68533c032374745b3a6ab71392c0",
+  "https://coralcanarydepend.com/n11gxc9c?key=052b68533c032374745b3a6ab71392c0",
+  "https://coralcanarydepend.com/n11gxc9c?key=052b68533c032374745b3a6ab71392c0",
+  "https://coralcanarydepend.com/n11gxc9c?key=052b68533c032374745b3a6ab71392c0",
+  "https://coralcanarydepend.com/n11gxc9c?key=052b68533c032374745b3a6ab71392c0",
+  "https://coralcanarydepend.com/n11gxc9c?key=052b68533c032374745b3a6ab71392c0"
+];
+
+let clickCount = 0;
+
+/* Autoplay 2 seconds */
+video.play().then(()=>{
+  setTimeout(()=>{
+    video.pause();
+  },2000);
+}).catch(()=>{});
+
+/* Click → Only Show Below */
+clickLayer.addEventListener("click", function(){
+
+  if(clickCount < links.length){
+
+    const adDiv = document.createElement("div");
+    adDiv.className = "ad";
+
+    const iframe = document.createElement("iframe");
+    iframe.src = links[clickCount];
+
+    adDiv.appendChild(iframe);
+    below.appendChild(adDiv);
+
+    clickCount++;
+
+    /* After 10 clicks → full video play */
+    if(clickCount === 10){
+      video.play();
+    }
+  }
+
+});
+</script>
+
+</body>
+</html>
